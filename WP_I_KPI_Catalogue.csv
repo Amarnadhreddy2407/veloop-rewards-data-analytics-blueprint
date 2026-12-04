@@ -1,0 +1,33 @@
+kpi_id,category,kpi_name,formula_definition,grain,primary_source_tables,status
+KPI-01,Acquisition & Activation,New User Registrations,COUNT(DISTINCT user_id) WHERE registration_status = 'completed',Daily / Weekly,Users,Proposed
+KPI-02,Acquisition & Activation,Onboarding Completion Rate,Users completing profile + first action / Total registered users,Cohort,"Users, Feature_Events",Proposed
+KPI-03,Acquisition & Activation,Activation Rate (First Task),Users completing >= 1 task within 24h of signup / Total registered users,Cohort,"Users, Task_Activity",Proposed
+KPI-04,Acquisition & Activation,Time-to-First-Reward (TTFR),MEDIAN(first_reward_credited_at - registered_at) in minutes,Cohort,"Users, Rewards",Proposed
+KPI-05,Engagement & Retention,Daily Active Users (DAU),COUNT(DISTINCT user_id) with >= 1 qualifying session or task event,Daily,"Feature_Events, Task_Activity",Proposed
+KPI-06,Engagement & Retention,Monthly Active Users (MAU),COUNT(DISTINCT user_id) with >= 1 qualifying event in trailing 30 days,Monthly,"Feature_Events, Task_Activity",Proposed
+KPI-07,Engagement & Retention,DAU / MAU Stickiness Ratio,(DAU / MAU) * 100,Daily / Monthly,Feature_Events,Proposed
+KPI-08,Engagement & Retention,D1 / D7 / D30 User Retention,Active users on Day N after signup / Cohort size on Day 0,Cohort,"Users, Feature_Events",Proposed
+KPI-09,Engagement & Retention,Feature Adoption Rate,Users triggering feature_event / Total DAU by feature area,Weekly,Feature_Events,Proposed
+KPI-10,Task & Offer Funnel,Task Start Rate,COUNT(task_started) / COUNT(task_viewed),Daily / Task,Task_Activity,Proposed
+KPI-11,Task & Offer Funnel,Task Completion Rate,COUNT(task_completed) / COUNT(task_started),Daily / Task,Task_Activity,Proposed
+KPI-12,Task & Offer Funnel,Task Verification Approval Rate,COUNT(task_verified) / COUNT(task_submitted),Daily / Task,Task_Activity,Proposed
+KPI-13,Task & Offer Funnel,Median Task Verification Turnaround,MEDIAN(verified_at - submitted_at) in minutes,Daily / Task,Task_Activity,Proposed
+KPI-14,Task & Offer Funnel,Task Abandonment Rate,(Started tasks - Completed tasks) / Started tasks,Task,Task_Activity,Proposed
+KPI-15,Rewards & Economy,Gross Points / Coins Issued,SUM(reward_amount) WHERE transaction_type = 'credit',Daily / Monthly,"Rewards, Wallet_Transactions",Proposed
+KPI-16,Rewards & Economy,Average Reward Earned per Active User,Total reward points credited / Active earning users,Weekly / Monthly,"Rewards, Users",Proposed
+KPI-17,Rewards & Economy,Reward Credit Latency,P95(wallet_credited_at - task_verified_at) in seconds,Daily,"Task_Activity, Wallet_Transactions",Proposed
+KPI-18,Rewards & Economy,Reward Reversal / Clawback Rate,SUM(reversed_points) / SUM(gross_points_issued),Monthly,"Rewards, Wallet_Transactions",Proposed
+KPI-19,Wallet & Redemption,Redemption Rate (Points Burn),Total points redeemed / Total points issued,Monthly,Wallet_Transactions,Proposed
+KPI-20,Wallet & Redemption,Active Wallet Liability,SUM(current_available_balance) across active user wallets,Point-in-time,Wallet_Transactions,Proposed
+KPI-21,Wallet & Redemption,Dormant Wallet Share,Users with balance > 0 and no activity in 60d / Total funded users,Monthly,"Wallet_Transactions, Users",Proposed
+KPI-22,Withdrawals & Payouts,Withdrawal Request Rate,Users requesting withdrawal / Users meeting min payout threshold,Monthly,"Withdrawals, Wallet_Transactions",Proposed
+KPI-23,Withdrawals & Payouts,Withdrawal Success Rate,COUNT(status = 'paid') / COUNT(total_withdrawal_requests),Daily / Weekly,Withdrawals,Proposed
+KPI-24,Withdrawals & Payouts,Withdrawal Rejection Rate,COUNT(status = 'rejected') / COUNT(total_withdrawal_requests),Weekly,Withdrawals,Proposed
+KPI-25,Withdrawals & Payouts,Payout Processing SLA Compliance,Withdrawals settled within 24h / Total settled withdrawals,Weekly,Withdrawals,Proposed
+KPI-26,Withdrawals & Payouts,Average Payout Value (INR),SUM(payout_amount_inr) / COUNT(settled_withdrawals),Monthly,Withdrawals,Proposed
+KPI-27,Referrals & Virality,Referral Invite Share Rate,Users sharing referral code / Total active users,Weekly,"Referrals, Feature_Events",Proposed
+KPI-28,Referrals & Virality,Referral Conversion Rate,Qualified referred signups / Total referral invites sent,Cohort,Referrals,Proposed
+KPI-29,Referrals & Virality,K-Factor (Viral Coefficient),(Invites per active user) * (Referral conversion rate),Monthly,"Referrals, Users",Proposed
+KPI-30,"Trust, Risk & Quality",Duplicate / Flagged Event Rate,Flagged or duplicate events / Total ingested events,Daily,Feature_Events,Proposed
+KPI-31,"Trust, Risk & Quality",Suspected Multi-Account / Fraud Rate,Flagged accounts (shared device/UPI/IP anomalies) / Total signups,Weekly,"Users, Withdrawals",Proposed
+KPI-32,"Trust, Risk & Quality",Event Schema Validation Pass Rate,Events passing schema contract / Total raw events received,Daily,Feature_Events,Proposed
