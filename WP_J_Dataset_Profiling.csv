@@ -1,0 +1,9 @@
+table_name,simulated_row_count,share_of_total_rows_pct,grain,primary_key,distributions_and_edge_cases,status
+Users,1000,2.43,1 row per user,user_id,"72% active, 18% unverified, 7% suspended, 3% deleted; ~65% organic signups (NULL referrer).",Simulated
+Tasks,45,0.11,1 row per task,task_id,"Daily check-ins, surveys, installs, and partner offers; rewards from 10 to 500 coins.",Simulated
+Task_Activity,8400,20.39,1 row per attempt,activity_id,"Simulated funnel: 100% viewed -> 54% started -> 38% submitted -> 34% verified, 4% rejected.",Simulated
+Rewards,2850,6.92,1 row per reward,reward_id,Linked to verified activity_id or qualified referral_id; includes ~2% reversed rows.,Simulated
+Wallet_Transactions,3420,8.3,1 row per ledger entry,txn_id,Double-entry credits & debits; balance_after = balance_before +/- amount.,Simulated
+Withdrawals,570,1.38,1 row per payout,withdrawal_id,5-stage lifecycle (requested -> under_review -> approved -> processing -> paid/rejected).,Simulated
+Referrals,410,1.0,1 row per invite,referral_id,"Tracks referrer_id, referee_id, invite_timestamp, qualified_at, and bonus_status.",Simulated
+Feature_Events,24500,59.47,1 row per event,event_id,"Telemetry stream with event_name, session_id, device_os, app_version, client_ts & server_ts.",Simulated
