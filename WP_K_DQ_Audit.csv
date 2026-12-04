@@ -1,9 +1,0 @@
-rule_id,dq_dimension,target_tables,validation_check_logic,failure_action_threshold,severity,status
-DQ-01,Uniqueness,All Tables,COUNT(pk) = COUNT(DISTINCT pk) and idempotency key deduplication on event_id / txn_id.,Quarantine duplicate row (0% tolerance),Critical,Proposed
-DQ-02,Completeness,"Users, Tasks, Rewards","Zero NULL values in required keys (user_id, created_at, status, reward_amount).",Reject malformed payload (0% tolerance),Critical,Proposed
-DQ-03,Referential Integrity,"Task_Activity, Withdrawals, Rewards",Every user_id and task_id exists in parent Users and Tasks tables (zero orphans).,Flag orphan record & alert pipeline,Critical,Proposed
-DQ-04,Chronological Order,"Task_Activity, Withdrawals",viewed_at <= started_at <= submitted_at <= verified_at; requested_at <= settled_at.,Flag timestamp inversion for audit,High,Proposed
-DQ-05,Financial Ledger Balance,Wallet_Transactions,SUM(credits) - SUM(debits) = current_wallet_balance per user; balance_after >= 0.,Hold payout & trigger ledger alert,Critical,Proposed
-DQ-06,Domain & Enum Validity,"Withdrawals, Task_Activity",status values match allowed lifecycle enums; payout_amount_inr >= min_threshold.,Reject invalid enum transition,High,Proposed
-DQ-07,Reward Idempotency,Rewards,"At most 1 active (non-reversed) reward per (user_id, activity_id) pair.",Block duplicate credit & alert risk,Critical,Proposed
-DQ-08,Ingestion Timeliness,Feature_Events,server_received_at - client_event_at within clock-skew window (-5m to +24h).,Tag late_arrival; alert if > 2% daily,Medium,Proposed
